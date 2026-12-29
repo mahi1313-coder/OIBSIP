@@ -1,0 +1,39 @@
+=== Class distribution ===
+sentiment
+positive    1281
+negative     991
+neutral      728
+Name: count, dtype: int64
+sentiment
+positive    0.427
+negative    0.330
+neutral     0.243
+Name: proportion, dtype: float64
+
+=== Multinomial Naive Bayes ===
+Accuracy: 0.927 | Precision: 0.927 | Recall: 0.927 | F1: 0.927
+Confusion matrix (rows=true, cols=pred, order=[positive, negative, neutral]):
+[[238   9   9]
+ [  6 184   8]
+ [  4   8 134]]
+
+=== Logistic Regression ===
+Accuracy: 0.927 | Precision: 0.927 | Recall: 0.927 | F1: 0.927
+Confusion matrix (rows=true, cols=pred, order=[positive, negative, neutral]):
+[[238   9   9]
+ [  6 184   8]
+ [  4   8 134]]
+
+Best model: Multinomial Naive Bayes
+
+=== 5 misclassified examples (best model) ===
+TEXT: 'This blender is amazing value for money, very happy with the purchase.' | TRUE: neutral | PRED: positive
+TEXT: 'Very disappointed with this headphones, it does not work as described.' | TRUE: positive | PRED: negative
+TEXT: 'The yoga mat is okay, nothing special but does the job.' | TRUE: positive | PRED: neutral
+TEXT: 'Great yoga mat, exceeded my expectations, highly recommend to everyone.' | TRUE: negative | PRED: positive
+TEXT: 'This running shoes is amazing value for money, very happy with the purchase.' | TRUE: negative | PRED: positive
+
+Discussion: misclassifications mostly occur between 'neutral' and the polar classes, since neutral reviews share vocabulary with both ('okay', 'fine', 'decent') and TF-IDF + linear models can't capture negation/sarcasm nuance the way deep contextual models can.
+
+=== Conclusion ===
+Multinomial Naive Bayes performed best on this corpus. A spam/sentiment classifier like this is directly applicable to monitoring product reviews, social-media brand sentiment, or support-ticket triage in a real company setting.

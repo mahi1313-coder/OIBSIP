@@ -1,0 +1,64 @@
+=== Raw nulls / duplicates ===
+App           0
+Category      0
+Rating      104
+Installs      0
+Size          0
+Type          0
+Price         0
+dtype: int64
+Duplicate rows: 15
+
+Cleaned: 'Installs' strings like '10,000+' -> numeric; 'Size' 'M' suffix -> float; 'Price' '$' sign -> float. Rows after de-dup: 2000
+
+Most saturated category: GAME (408 apps)
+
+Average rating by category:
+Category
+COMMUNICATION         4.20
+EDUCATION             4.15
+PHOTOGRAPHY           4.12
+PRODUCTIVITY          4.11
+FINANCE               4.10
+TOOLS                 4.10
+SHOPPING              4.10
+SOCIAL                4.09
+GAME                  4.07
+HEALTH_AND_FITNESS    4.06
+Name: Rating, dtype: float64
+
+Correlation (Size_MB vs log(Installs)): 0.032 -- weak relationship; app size alone does not strongly predict popularity.
+
+Free vs Paid:
+Type
+Free    1869
+Paid     131
+Name: count, dtype: int64
+
+Estimated revenue by category (illustrative, assumes 1% of installs convert to paid):
+Category
+SOCIAL                8151620.0
+HEALTH_AND_FITNESS    3569366.0
+SHOPPING              2539278.0
+GAME                  1962470.0
+FINANCE               1828555.0
+TOOLS                 1690339.0
+PHOTOGRAPHY            882480.0
+EDUCATION              779533.0
+PRODUCTIVITY           560706.0
+COMMUNICATION          403590.0
+Name: est_revenue, dtype: float64
+
+Overall review sentiment distribution:
+Sentiment
+positive    2402
+negative     937
+neutral      661
+Name: count, dtype: int64
+
+Most positive sentiment category: EDUCATION | Most negative: PRODUCTIVITY
+
+=== 3 data-driven insights for a developer planning a new app ===
+1. 'FINANCE' is the least saturated category (123 apps) -- an easier space to stand out in than GAME or TOOLS.
+2. App size shows only a weak correlation with installs (0.03) -- optimizing size is not a reliable growth lever; focus on ratings/retention instead.
+3. 'PRODUCTIVITY' apps draw the most negative reviews -- a new entrant that specifically fixes ads/crash/reliability complaints in that category has a clear differentiation angle.

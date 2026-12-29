@@ -1,0 +1,50 @@
+Corpus: NLTK Gutenberg - 'Alice's Adventures in Wonderland' (public domain).
+Corpus size: 27802 tokens, 2856 unique words.
+
+=== Autocomplete test: top-3 predictions per prefix (bigram model) ===
+'alice' -> ['was', 'and', 'thought']
+'the' -> ['queen', 'king', 'mock']
+'said' -> ['the', 'alice', 'to']
+'little' -> ['thing', 'door', 'golden']
+'white' -> ['rabbit', 'kid', 'and']
+'down' -> ['the', 'and', 'on']
+'very' -> ['much', 'soon', 'curious']
+'went' -> ['on', 'to', 'back']
+'did' -> ['not', 'you', 'they']
+'could' -> ['not', 'see', 'for']
+
+=== Autocorrect test: 20 misspelled words ===
+'uqite' -> 'quite' (true: 'quite') OK
+'gaain' -> 'again' (true: 'again') OK
+'gneat' -> 'great' (true: 'great') OK
+'bgean' -> 'began' (true: 'began') OK
+'addrd' -> 'added' (true: 'added') OK
+'wihout' -> 'without' (true: 'without') OK
+''ell' -> 'well' (true: ''well') WRONG
+'dear' -> 'dear' (true: 'dear') OK
+'whicu' -> 'which' (true: 'which') OK
+'tehre' -> 'the' (true: 'there') WRONG
+'isame' -> 'same' (true: 'same') OK
+'tjey' -> 'they' (true: 'they') OK
+'mighot' -> 'might' (true: 'might') OK
+'p'll' -> 'i'll' (true: 'i'll') OK
+'sai' -> 'said' (true: 'said') OK
+'alay' -> 'away' (true: 'away') OK
+'doormouse' -> 'dormouse' (true: 'dormouse') OK
+'ruond' -> 'round' (true: 'round') OK
+'qupen' -> 'queen' (true: 'queen') OK
+'looikng' -> 'looking' (true: 'looking') OK
+
+Autocorrect accuracy on 20 misspelled words: 90%
+
+Autocomplete 'precision' (prefixes with at least 1 valid prediction): 100%
+
+=== Bigram vs Trigram comparison ===
+After 'said the': trigram -> ['king', 'hatter', 'mock'] | bigram(on last word) -> ['queen', 'king', 'mock']
+After 'the white': trigram -> ['rabbit', 'kid'] | bigram(on last word) -> ['rabbit', 'kid', 'and']
+After 'down the': trigram -> ['chimney', 'rabbit', 'middle'] | bigram(on last word) -> ['queen', 'king', 'mock']
+After 'it was': trigram -> ['all', 'the', "'"] | bigram(on last word) -> ['a', 'the', 'not']
+Trigram model gives a prediction for 4/4 test contexts (trigrams are more precise but suffer more from data sparsity than bigrams).
+
+=== Discussion: limitations vs production systems (e.g. Google Keyboard) ===
+This implementation uses only frequency counts and a single text corpus, so it has no personalization, no keyboard-adjacency weighting (typo-likelihood by key distance), no neural language model for context, and no incremental learning from user corrections -- all of which production systems like Google Keyboard rely on heavily.

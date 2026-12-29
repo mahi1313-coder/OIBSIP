@@ -1,0 +1,28 @@
+=== Class imbalance === 
+Fraudulent transactions: 0.600% of 20000 total (120 fraud vs 19880 legit)
+
+Why accuracy is misleading here: predicting 'not fraud' for every single transaction already gives 99.40% accuracy while catching ZERO fraud -- accuracy rewards the model for ignoring the minority class entirely, so precision/recall/F1/AUC-ROC must be used instead.
+
+Train fraud count: 90 | Test fraud count: 30 (stratified split preserves ratio)
+After SMOTE: training set balanced to {0: 14910, 1: 14910}
+
+=== Logistic Regression (trained on SMOTE-balanced data) ===
+Precision: 0.055 | Recall: 0.700 | F1: 0.102 | AUC-ROC: 0.903
+[[4608  362]
+ [   9   21]]
+
+=== Random Forest (trained on SMOTE-balanced data) ===
+Precision: 0.163 | Recall: 0.467 | F1: 0.241 | AUC-ROC: 0.921
+[[4898   72]
+ [  16   14]]
+
+Recall vs Precision trade-off: for fraud detection, missing a real fraud (false negative) is usually far costlier than a false alarm (false positive) that a human can quickly dismiss -- so RECALL is typically prioritized, accepting some precision loss, though an extremely low-precision model would overwhelm the review team.
+
+Feature importances (Random Forest):
+Hour                 0.359621
+TransactionAmount    0.327214
+V1                   0.222399
+V2                   0.090765
+dtype: float64
+
+Scalability discussion (1M transactions/hour): the current batch pipeline would need to move to a streaming architecture (e.g. Kafka + a lightweight online model or pre-trained model served via a low-latency API), with feature computation pre-aggregated/cached, horizontal scaling of the scoring service, and periodic batch retraining rather than retraining per request.

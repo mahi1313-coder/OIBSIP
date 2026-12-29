@@ -1,0 +1,48 @@
+=== Shape / dtypes / nulls ===
+(5000, 11)
+OrderID                     int64
+OrderDate          datetime64[us]
+CustomerID                  int64
+CustomerAge               float64
+Gender                        str
+Region                        str
+ProductCategory               str
+ProductName                   str
+Quantity                    int64
+UnitPrice                 float64
+Sales                     float64
+dtype: object
+OrderID             0
+OrderDate           0
+CustomerID          0
+CustomerAge        50
+Gender              0
+Region              0
+ProductCategory     0
+ProductName         0
+Quantity            0
+UnitPrice          50
+Sales               0
+dtype: int64
+
+=== Descriptive statistics (numeric) ===
+       CustomerAge     Quantity    UnitPrice         Sales
+count  4950.000000  5000.000000  4950.000000   5000.000000
+mean     34.109293     3.050000  1878.551422   6281.350526
+std      10.303104     1.402388  1745.914119   7229.013856
+min      18.000000     1.000000    50.000000     78.940000
+25%      26.000000     2.000000   501.472500   1272.102500
+50%      34.000000     3.000000  1016.555000   3414.120000
+75%      41.000000     4.000000  3362.930000   8497.147500
+max      70.000000     5.000000  8537.270000  50500.180000
+
+=== Gender breakdown ===
+Gender
+Female    2519
+Male      2481
+Name: count, dtype: int64
+
+=== KEY INSIGHTS / BUSINESS RECOMMENDATIONS ===
+1. Sales peak in 2022-10, consistent with a festive-season demand spike (Oct-Dec). Recommendation: increase inventory and ad spend ~6 weeks before this period.
+2. 'Electronics' is the top revenue category overall, but region 'South' outperforms on nearly every category. Recommendation: replicate South's marketing/assortment mix in underperforming regions.
+3. Age and unit price show negligible correlation with order size, meaning pricing/bundling strategies can be applied uniformly across age groups rather than age-segmented.

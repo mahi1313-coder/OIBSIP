@@ -1,0 +1,42 @@
+=== Shape / nulls ===
+(2268, 3)
+CustomerID     0
+InvoiceDate    0
+Amount         0
+dtype: int64
+
+=== Descriptive stats ===
+count    2268.000000
+mean     1421.242923
+std      1026.477783
+min        21.600000
+25%       617.812500
+50%      1066.155000
+75%      2237.792500
+max      4997.180000
+Name: Amount, dtype: float64
+
+=== RFM summary ===
+          Recency   Frequency      Monetary
+count  639.000000  639.000000    639.000000
+mean   107.813772    3.549296   5044.411502
+std     93.543586    2.671162   7270.625494
+min      1.000000    1.000000     76.850000
+25%     30.000000    1.000000    509.625000
+50%     82.000000    3.000000   1995.280000
+75%    164.500000    5.000000   5029.455000
+max    360.000000   14.000000  36726.680000
+
+=== Cluster profile (mean RFM values) ===
+         Recency  Frequency  Monetary  CustomerCount
+Cluster                                             
+0           74.1        2.0    1201.0            225
+1           37.9        8.6   21164.9             89
+2           57.0        5.0    5745.2            163
+3          244.2        1.5     821.0            162
+
+=== Cluster labels & recommended marketing action ===
+Cluster 0: At-Risk / Churned -> Win-back email campaign with a time-limited discount; ask for feedback.
+Cluster 1: Champions / Loyal High-Value -> Reward with loyalty perks & early access to new products; avoid discount-only messaging.
+Cluster 2: Champions / Loyal High-Value -> Reward with loyalty perks & early access to new products; avoid discount-only messaging.
+Cluster 3: At-Risk / Churned -> Win-back email campaign with a time-limited discount; ask for feedback.

@@ -1,0 +1,55 @@
+
+--- Data quality report: BEFORE cleaning ---
+Rows: 1030 | Duplicate rows: 30
+Nulls per column:
+EmployeeID     0
+Age           30
+Gender         0
+Department     0
+Salary        36
+JoinDate       0
+dtype: int64
+Dtypes:
+EmployeeID      int64
+Age           float64
+Gender            str
+Department        str
+Salary        float64
+JoinDate          str
+dtype: object
+
+Decision: Age nulls -> filled with MEDIAN (robust, age is roughly symmetric).
+Decision: Salary nulls -> filled with a trimmed median (5th-95th pct) to avoid outlier skew.
+
+Decision: Removed 30 exact duplicate rows.
+Decision: Gender standardised to 'Male'/'Female' (case/alias variants merged).
+Decision: Department standardised (trimmed whitespace, unified casing e.g. 'it '/'IT').
+Decision: JoinDate parsed from two mixed string formats into a single datetime dtype.
+
+Decision: 17 Salary outliers detected via IQR method (bounds: 6523 to 83558). CAPPED (winsorized) rather than removed, to preserve dataset size for downstream HR analysis.
+
+Decision: EmployeeID -> string (it's an identifier, not a quantity); Age -> int; Salary -> float; JoinDate -> datetime64.
+
+--- Data quality report: AFTER cleaning ---
+Rows: 1000 | Duplicate rows: 0
+Nulls per column:
+EmployeeID    0
+Age           0
+Gender        0
+Department    0
+Salary        0
+JoinDate      0
+dtype: int64
+Dtypes:
+EmployeeID               str
+Age                    int64
+Gender                   str
+Department               str
+Salary               float64
+JoinDate      datetime64[us]
+dtype: object
+
+=== BEFORE vs AFTER summary ===
+        nulls  duplicates  rows
+Before     66          30  1030
+After       0           0  1000

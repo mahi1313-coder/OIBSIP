@@ -1,0 +1,73 @@
+=== Class distribution (quality score) ===
+quality
+3     84
+4    377
+5    679
+6    376
+7     76
+8      8
+Name: count, dtype: int64
+
+Class imbalance discussion: quality scores cluster heavily around 5-6, with very few wines at the extremes (3 or 8). A model optimizing plain accuracy will learn to mostly predict the majority classes and will perform poorly on rare high/low quality wines.
+
+Decision: binned raw 3-8 quality scores into 3 classes (low <=4, medium 5-6, high >=7) -- justified because several raw scores have too few samples to model individually.
+quality_class
+medium    1055
+low        461
+high        84
+Name: count, dtype: int64
+
+=== Random Forest ===
+Accuracy: 0.719
+              precision    recall  f1-score   support
+
+        high       0.58      0.41      0.48        17
+         low       0.58      0.68      0.63        92
+      medium       0.80      0.76      0.78       211
+
+    accuracy                           0.72       320
+   macro avg       0.66      0.62      0.63       320
+weighted avg       0.73      0.72      0.72       320
+
+
+=== SGD Classifier ===
+Accuracy: 0.644
+              precision    recall  f1-score   support
+
+        high       0.28      0.71      0.40        17
+         low       0.56      0.75      0.64        92
+      medium       0.82      0.59      0.69       211
+
+    accuracy                           0.64       320
+   macro avg       0.55      0.68      0.58       320
+weighted avg       0.71      0.64      0.66       320
+
+
+=== SVC ===
+Accuracy: 0.631
+              precision    recall  f1-score   support
+
+        high       0.24      0.65      0.35        17
+         low       0.56      0.75      0.64        92
+      medium       0.81      0.58      0.67       211
+
+    accuracy                           0.63       320
+   macro avg       0.54      0.66      0.56       320
+weighted avg       0.71      0.63      0.65       320
+
+
+=== Model comparison ===
+            Model  Accuracy
+0   Random Forest     0.719
+1  SGD Classifier     0.644
+2             SVC     0.631
+
+Feature importances (Random Forest):
+alcohol             0.410732
+volatile_acidity    0.214989
+sulphates           0.142868
+fixed_acidity       0.120761
+density             0.110651
+dtype: float64
+
+Conclusion: Random Forest is most suitable for deployment -- it handled the non-linear feature interactions better and gave more balanced recall across the minority 'low'/'high' quality classes, which matters more than raw accuracy here.

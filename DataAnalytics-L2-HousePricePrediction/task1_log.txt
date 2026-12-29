@@ -1,0 +1,34 @@
+=== EDA: nulls, describe ===
+Area_sqft    20
+Rooms         0
+Age_years     0
+Location      0
+Price         0
+dtype: int64
+         Area_sqft        Rooms    Age_years          Price
+count  1480.000000  1500.000000  1500.000000    1500.000000
+mean   1490.731757     3.030667    24.336000  289034.810293
+std     500.500653     1.406786    14.460608  105997.763261
+min     400.000000     1.000000     0.000000   45403.090000
+25%    1147.950000     2.000000    12.000000  210271.140000
+50%    1491.400000     3.000000    24.000000  274903.870000
+75%    1814.725000     4.000000    37.000000  354524.197500
+max    3213.900000     5.000000    49.000000  769879.840000
+
+Feature selection reasoning: Area_sqft (more space = higher value), Rooms (proxy for livable capacity), Age_years (depreciation), Location (market premium) are all plausible economic drivers of price and are kept as predictors.
+
+=== Linear Regression ===
+MSE: 796,894,786 | RMSE: 28,229 | R2: 0.929
+Residuals appear randomly scattered around zero with no funnel/curve shape -> linear model assumptions are reasonably satisfied, no major systematic bias.
+
+=== Coefficient analysis ===
+Location_Rural        -149923.913452
+Location_Suburb        -89697.226076
+Age_years                -961.200600
+Area_sqft                 136.718524
+Rooms                   16680.110618
+Location_Waterfront     62060.249048
+dtype: float64
+Largest positive impact on price: Location_Waterfront | Largest negative impact: Location_Rural
+Ridge: RMSE=28,276 | R2=0.929
+Lasso: RMSE=28,230 | R2=0.929
